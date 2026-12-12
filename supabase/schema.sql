@@ -115,6 +115,16 @@ create policy "anyone can send" on public.messages for insert to anon, authentic
 create policy "public read" on public.messages for select to authenticated using (public.is_admin());
 create policy "admin write" on public.messages for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
+-- TABLE ACCESS --------------------------------------------------------------
+-- Newer Supabase projects don't expose tables to the website by default.
+-- These grants let the API reach the tables; the row level security policies
+-- above still decide exactly who can read or change each row.
+grant usage on schema public to anon, authenticated;
+grant select on public.site, public.services, public.steps, public.projects, public.posts to anon, authenticated;
+grant insert on public.messages to anon, authenticated;
+grant select, insert, update, delete on public.site, public.services, public.steps, public.projects, public.posts, public.messages to authenticated;
+-- public.admins gets no grants on purpose: it's only read inside is_admin().
+
 -- IMAGE STORAGE ------------------------------------------------------------
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('media', 'media', true, 5242880, array['image/jpeg','image/png','image/webp','image/gif'])
