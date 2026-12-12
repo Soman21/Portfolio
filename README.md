@@ -38,13 +38,13 @@ Only accounts listed in `admins` can change anything. Everyone else can only rea
    ```
    This key is meant to be public — the database rules protect your data. **Never** put the `service_role` / secret key in this repo.
 
-### 4. Put it online (Netlify, free)
-1. netlify.com → **Add new site → Import an existing project → GitHub** → choose `Soman21/ann-portfolio`.
-2. Build command: *leave empty*. Publish directory: `.` (the repo root). Deploy.
-3. Every push to `main` redeploys automatically.
-4. Custom domain: **Domain management → Add a domain**, then follow Netlify's DNS steps.
+### 4. Put it online (Cloudflare Pages, free)
+1. Sign up at dash.cloudflare.com → **Workers & Pages → Create → Pages → Connect to Git** → connect GitHub and pick `Soman21/ann-portfolio`.
+2. Framework preset: **None**. Build command: *leave empty*. Build output directory: `/`. Save and deploy.
+3. Your site goes live at `ann-portfolio.pages.dev`. Every push to `main` redeploys automatically.
+4. Custom domain: in the project, **Custom domains → Set up a custom domain**, then follow the DNS steps.
 
-Vercel also works (import the repo, framework preset **Other**, no build command); `vercel.json` carries the same security headers that `_headers` gives Netlify.
+The `_headers` file gives Cloudflare Pages (and Netlify) the security headers. If you ever host on Vercel instead, `vercel.json` carries the same headers.
 
 ### 5. Use it
 Go to `https://your-site/admin/`, sign in, and replace the sample projects with real ones (the starter projects are marked *sample* and show a note on the site until you change them).
@@ -63,7 +63,7 @@ Go to `https://your-site/admin/`, sign in, and replace the sample projects with 
 | `assets/shots.js` | Built-in project illustrations, used when a project has no image |
 | `supabase/schema.sql` | Tables, security rules, image bucket |
 | `supabase/seed.sql` | Starter content for the CMS |
-| `_headers`, `vercel.json` | Security headers (content security policy etc.) |
+| `_headers`, `vercel.json` | Security headers (content security policy etc.) for Cloudflare Pages / Netlify and Vercel |
 
 ## Security notes
 - Database rules (row level security) are the real protection; the dashboard's buttons are just convenience.
