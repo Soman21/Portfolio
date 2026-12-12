@@ -33,7 +33,7 @@ Only accounts listed in `admins` can change anything. Everyone else can only rea
    ```js
    window.CMS_CONFIG = {
      SUPABASE_URL: "https://xxxx.supabase.co",
-     SUPABASE_ANON_KEY: "eyJ..."
+     SUPABASE_ANON_KEY: "sb_publishable_..."
    };
    ```
    This key is meant to be public — the database rules protect your data. **Never** put the `service_role` / secret key in this repo.

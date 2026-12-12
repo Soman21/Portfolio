@@ -1,7 +1,6 @@
-// Paste your two Supabase values here (Supabase → Project Settings → API).
-// The anon key is meant to be public: the database rules in schema.sql protect your data.
-// Never put the service_role key in this file.
+// Supabase connection. Both values are public by design: the database rules in
+// supabase/schema.sql protect the data. Never put a secret / service_role key here.
 window.CMS_CONFIG = {
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: ""
+  SUPABASE_URL: "https://mhrxqozwknfdodkambrk.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_HEsni-hRhY2MNrO-K0VvCQ_XdXoglSn"
 };
