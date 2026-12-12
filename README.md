@@ -39,9 +39,9 @@ Only accounts listed in `admins` can change anything. Everyone else can only rea
    This key is meant to be public — the database rules protect your data. **Never** put the `service_role` / secret key in this repo.
 
 ### 4. Put it online (Cloudflare Pages, free)
-1. Sign up at dash.cloudflare.com → **Workers & Pages → Create → Pages → Connect to Git** → connect GitHub and pick `Soman21/ann-portfolio`.
+1. Sign up at dash.cloudflare.com → **Workers & Pages → Create → Pages → Connect to Git** → connect GitHub and pick `Soman21/Portfolio`.
 2. Framework preset: **None**. Build command: *leave empty*. Build output directory: `/`. Save and deploy.
-3. Your site goes live at `ann-portfolio.pages.dev`. Every push to `main` redeploys automatically.
+3. Your site goes live at `portfolio.pages.dev (or the name Cloudflare gives it)`. Every push to `main` redeploys automatically.
 4. Custom domain: in the project, **Custom domains → Set up a custom domain**, then follow the DNS steps.
 
 The `_headers` file gives Cloudflare Pages (and Netlify) the security headers. If you ever host on Vercel instead, `vercel.json` carries the same headers.
