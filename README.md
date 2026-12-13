@@ -38,13 +38,14 @@ Only accounts listed in `admins` can change anything. Everyone else can only rea
    ```
    This key is meant to be public — the database rules protect your data. **Never** put the `service_role` / secret key in this repo.
 
-### 4. Put it online (Cloudflare Pages, free)
-1. Sign up at dash.cloudflare.com → **Workers & Pages → Create → Pages → Connect to Git** → connect GitHub and pick `Soman21/Portfolio`.
-2. Framework preset: **None**. Build command: *leave empty*. Build output directory: `/`. Save and deploy.
-3. Your site goes live at `portfolio.pages.dev (or the name Cloudflare gives it)`. Every push to `main` redeploys automatically.
-4. Custom domain: in the project, **Custom domains → Set up a custom domain**, then follow the DNS steps.
+### 4. Put it online (Cloudflare, free)
+1. dash.cloudflare.com → **Workers & Pages → Create** → import the GitHub repo `Soman21/Portfolio`. No build command is needed.
+2. `wrangler.jsonc` tells Cloudflare to serve the repo as a static site; `.assetsignore` keeps the README, SQL files and config off the public site.
+3. Give it a public address: open the project → **Settings → Domains & Routes** → enable the **workers.dev** address (looks like `portfolio.<your-subdomain>.workers.dev`).
+4. Every push to `main` redeploys automatically.
+5. Custom domain: **Settings → Domains & Routes → Add → Custom domain**.
 
-The `_headers` file gives Cloudflare Pages (and Netlify) the security headers. If you ever host on Vercel instead, `vercel.json` carries the same headers.
+`_headers` gives the site its security headers on Cloudflare. (`vercel.json` holds the same headers in case you ever move to Vercel.)
 
 ### 5. Use it
 Go to `https://your-site/admin/`, sign in, and replace the sample projects with real ones (the starter projects are marked *sample* and show a note on the site until you change them).
@@ -63,6 +64,7 @@ Go to `https://your-site/admin/`, sign in, and replace the sample projects with 
 | `assets/shots.js` | Built-in project illustrations, used when a project has no image |
 | `supabase/schema.sql` | Tables, security rules, image bucket |
 | `supabase/seed.sql` | Starter content for the CMS |
+| `wrangler.jsonc`, `.assetsignore` | Cloudflare config: what to serve, and what to keep private |
 | `_headers`, `vercel.json` | Security headers (content security policy etc.) for Cloudflare Pages / Netlify and Vercel |
 
 ## Security notes
