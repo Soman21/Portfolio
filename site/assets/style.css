@@ -204,3 +204,18 @@ a.card:hover .shot img{transform:scale(1.04)}
   .scrib path{stroke-dashoffset:0!important}
   .card{transform:none!important}.card .shot{filter:none!important}
 }
+
+/* ---------- fit: headings size to their own column, so long words never overflow ---------- */
+.hero .wrap > div:first-child,#contact .wrap > div:first-child,.card .txt{container-type:inline-size}
+.hero h1{font-size:clamp(30px,11cqi,88px)}
+#contact h2{font-size:clamp(30px,10.5cqi,76px)}
+.card .txt h3{font-size:clamp(24px,10.5cqi,46px)}
+h1,h2,h3{overflow-wrap:break-word}
+.w{max-width:100%;overflow-wrap:anywhere}
+/* header: shorter button text and a smaller name on narrow phones */
+header .btn .short{display:none}
+@media(max-width:480px){
+  .logo{font-size:clamp(13px,4.3vw,17px);gap:8px}
+  header .btn .full{display:none}header .btn .short{display:inline}
+}
+@media(max-width:340px){.logo i{display:none}}
