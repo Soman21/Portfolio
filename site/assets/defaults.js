@@ -24,7 +24,7 @@ window.DEFAULTS = {
     contact_lead: "Tell me about your business and what you need. I'll reply with ideas, a clear plan and a quote.",
     email: "",
     instagram: "", x: "", facebook: "", linkedin: "",
-    footer: "Web design, development and AI builds for growing businesses"
+    footer: "Web design, development and AI automation for businesses."
   },
   services: [
     { title: "Website design", icon: "design", description: "A look built around your brand, so customers trust you the moment the page loads.", bullets: ["Brand-led visual design", "Layouts that guide visitors to act", "Mobile-first screens"] },

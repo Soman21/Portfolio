@@ -62,6 +62,13 @@ Go to `https://your-site/admin/`, sign in, and replace the sample projects with 
 
 Safety: the key never touches the website code; an email failure never blocks a message from saving; alerts pause after 20 messages in an hour (all messages are still saved in the dashboard).
 
+### 7. Keeping Supabase awake (automatic)
+Free Supabase projects pause after about a week with little database activity. `.github/workflows/keep-supabase-awake.yml` reads one row from the database every **Monday and Thursday**, so that doesn't happen. Nothing to set up: it reads the URL and public key from `site/config.js`.
+
+- See it run: GitHub repo → **Actions → Keep Supabase awake**. You can also click **Run workflow** to run it now.
+- If a run fails, GitHub emails you. Usually that means the project was already paused: open Supabase and click **Resume project**.
+- GitHub turns off scheduled jobs in public repos after 60 days without activity; the job switches itself back on each run to prevent this.
+
 ---
 
 ## What's where
@@ -79,6 +86,7 @@ Safety: the key never touches the website code; an email failure never blocks a 
 | `supabase/seed.sql` | Starter content for the CMS |
 | `site/_headers` | Security headers (content security policy etc.) |
 | `supabase/notify.sql` | Email alerts for new messages |
+| `.github/workflows/keep-supabase-awake.yml` | Twice-weekly database read so Supabase never pauses |
 | `wrangler.jsonc` | Only for deploying as a Cloudflare Worker |
 
 ## Security notes

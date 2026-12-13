@@ -1,0 +1,34 @@
+# Supabase pauses free projects after a week with too little database activity.
+# This reads one row from the database twice a week so that never happens.
+name: Keep Supabase awake
+
+on:
+  schedule:
+    - cron: "23 7 * * 1,4"   # Mondays and Thursdays, 07:23 UTC (08:23 in Lagos)
+  workflow_dispatch:          # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: read
+  actions: write              # only used to keep this schedule switched on
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            site/config.js
+            .github/scripts
+          sparse-checkout-cone-mode: false
+
+      - name: Read from the database
+        run: bash .github/scripts/ping-supabase.sh
+
+      # GitHub switches off scheduled jobs in public repos after 60 days without activity.
+      # Re-enabling the workflow resets that timer, so this keeps running on its own.
+      - name: Keep this schedule switched on
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/keep-supabase-awake.yml/enable"
