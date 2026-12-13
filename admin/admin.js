@@ -358,7 +358,14 @@ async function boot() {
     const btn = $("l-btn"); busy(btn, true, "Signing in…"); $("l-msg").textContent = "";
     const { error } = await client.auth.signInWithPassword({ email: $("l-email").value.trim(), password: $("l-pass").value });
     busy(btn, false, "Sign in");
-    if (error) { $("l-msg").textContent = "Wrong email or password."; return; }
+    if (error) {
+      const m = String(error.message || "");
+      $("l-msg").textContent = /confirm/i.test(m) ? "This email isn't confirmed yet. Confirm it in Supabase (Authentication → Users)."
+        : /invalid login|credentials/i.test(m) ? "Wrong email or password."
+        : /fetch|network/i.test(m) ? "Can't reach the server. Check your connection and try again."
+        : "Sign-in failed: " + m;
+      return;
+    }
     $("l-pass").value = ""; enter();
   });
   $("logout").addEventListener("click", async () => { await client.auth.signOut(); location.hash = ""; show("login-view"); });
