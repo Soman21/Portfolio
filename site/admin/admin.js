@@ -115,7 +115,7 @@ const COLS = {
       { k: "title", l: "Title", t: "text", req: 1, max: 120 },
       { k: "description", l: "Description", t: "textarea" },
       { k: "bullets", l: "Bullet points", t: "lines", help: "One per line" },
-      { k: "icon", l: "Icon", t: "select", o: [["design", "Layout"], ["code", "Code"], ["ai", "AI sparkle"], ["spark", "Burst"]] },
+      { k: "icon", l: "Icon", t: "select", o: [["design", "Layout"], ["code", "Code"], ["ai", "AI sparkle"], ["pen", "Pen (graphic design)"], ["print", "Printer"], ["phone", "Phone (apps)"], ["chart", "Chart (growth)"], ["spark", "Burst"]] },
       { k: "published", l: "", t: "bool", on: "Show on the website" }
     ]
   },

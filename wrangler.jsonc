@@ -1,9 +1,10 @@
 {
-  // Cloudflare Workers config: serve this folder as a static website.
+  // Only used if this repo is deployed as a Cloudflare Worker.
+  // (A Cloudflare Pages project ignores this file and uses its own setting: output directory "site".)
   "name": "portfolio",
   "compatibility_date": "2026-11-01",
   "assets": {
-    "directory": "./",
+    "directory": "./site",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   }

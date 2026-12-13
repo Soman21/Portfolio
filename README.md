@@ -5,7 +5,7 @@ A portfolio site with its own content dashboard. Plain HTML, CSS and JavaScript 
 - **Public site**: `index.html` (home), `blog.html`, `post.html`, `404.html`
 - **Dashboard**: `/admin/` — sign in to edit site text, services, projects, process steps, blog posts, and read contact-form messages
 
-Until Supabase is connected, the site shows the starter content in `assets/defaults.js`, so you can preview it right away.
+Until Supabase is connected, the site shows the starter content in `site/assets/defaults.js`, so you can preview it right away.
 
 ---
 
@@ -29,7 +29,7 @@ Only accounts listed in `admins` can change anything. Everyone else can only rea
 
 ### 3. Connect the site
 1. Click **Connect** at the top of your project page (or go to **Project Settings → API**) and copy the **Project URL** and the **anon public** key (newer projects may call it the *publishable* key).
-2. Paste both into `config.js` and commit:
+2. Paste both into `site/config.js` and commit:
    ```js
    window.CMS_CONFIG = {
      SUPABASE_URL: "https://xxxx.supabase.co",
@@ -38,17 +38,29 @@ Only accounts listed in `admins` can change anything. Everyone else can only rea
    ```
    This key is meant to be public — the database rules protect your data. **Never** put the `service_role` / secret key in this repo.
 
-### 4. Put it online (Cloudflare, free)
-1. dash.cloudflare.com → **Workers & Pages → Create** → import the GitHub repo `Soman21/Portfolio`. No build command is needed.
-2. `wrangler.jsonc` tells Cloudflare to serve the repo as a static site; `.assetsignore` keeps the README, SQL files and config off the public site.
-3. Give it a public address: open the project → **Settings → Domains & Routes** → enable the **workers.dev** address (looks like `portfolio.<your-subdomain>.workers.dev`).
-4. Every push to `main` redeploys automatically.
-5. Custom domain: **Settings → Domains & Routes → Add → Custom domain**.
+### 4. Put it online (Cloudflare Pages, free)
+1. dash.cloudflare.com → **Workers & Pages → Create** → choose the **Pages** tab → **Import an existing Git repository** → `Soman21/Portfolio`.
+2. **Project name**: this becomes your address (e.g. `annmmesoma` → `annmmesoma.pages.dev`).
+3. Framework preset: **None**. Build command: *empty*. **Build output directory: `site`**. Save and deploy.
+4. Every push to `main` redeploys automatically. Only the `site` folder is published, so the README and SQL files stay private.
+5. Custom domain later: project → **Custom domains → Set up a domain**.
 
-`_headers` gives the site its security headers on Cloudflare. (`vercel.json` holds the same headers in case you ever move to Vercel.)
+`site/_headers` gives the site its security headers. (`wrangler.jsonc` is only used if you deploy as a Cloudflare *Worker* instead of Pages.)
 
 ### 5. Use it
 Go to `https://your-site/admin/`, sign in, and replace the sample projects with real ones (the starter projects are marked *sample* and show a note on the site until you change them).
+
+### 6. Email alerts for new messages (optional, free)
+1. Sign up at resend.com **using the same email you want alerts sent to** (the free test sender can only email your own Resend address). Create an **API key** (sending access).
+2. In Supabase **SQL Editor**, store your secrets (encrypted in Supabase Vault):
+   ```sql
+   select vault.create_secret('re_your_api_key', 'resend_api_key');
+   select vault.create_secret('you@example.com', 'notify_email');
+   ```
+3. Run `supabase/notify.sql`. From then on every contact-form message is emailed to you; **Reply** goes straight to the sender.
+4. The first emails may land in spam/promotions: mark them "Not spam".
+
+Safety: the key never touches the website code; an email failure never blocks a message from saving; alerts pause after 20 messages in an hour (all messages are still saved in the dashboard).
 
 ---
 
@@ -56,16 +68,18 @@ Go to `https://your-site/admin/`, sign in, and replace the sample projects with 
 
 | Path | What it is |
 |---|---|
-| `index.html`, `assets/site.js` | Homepage and its content loading, animations, contact form |
-| `blog.html`, `post.html`, `assets/blog.js` | Blog list and single post (Markdown, sanitised) |
-| `admin/` | The dashboard |
-| `assets/style.css` | All public-site styles (brand: black `#000000` + lime `#BDFE00`) |
-| `assets/defaults.js` | Starter content shown before Supabase is connected |
-| `assets/shots.js` | Built-in project illustrations, used when a project has no image |
+| `site/` | **Everything that gets published** |
+| `site/index.html`, `site/assets/site.js` | Homepage and its content loading, animations, contact form |
+| `site/blog.html`, `site/post.html`, `site/assets/blog.js` | Blog list and single post (Markdown, sanitised) |
+| `site/admin/` | The dashboard |
+| `site/assets/style.css` | All public-site styles (brand: black `#000000` + lime `#BDFE00`) |
+| `site/assets/defaults.js` | Starter content shown before Supabase is connected |
+| `site/assets/shots.js` | Built-in project illustrations, used when a project has no image |
 | `supabase/schema.sql` | Tables, security rules, image bucket |
 | `supabase/seed.sql` | Starter content for the CMS |
-| `wrangler.jsonc`, `.assetsignore` | Cloudflare config: what to serve, and what to keep private |
-| `_headers`, `vercel.json` | Security headers (content security policy etc.) for Cloudflare Pages / Netlify and Vercel |
+| `site/_headers` | Security headers (content security policy etc.) |
+| `supabase/notify.sql` | Email alerts for new messages |
+| `wrangler.jsonc` | Only for deploying as a Cloudflare Worker |
 
 ## Security notes
 - Database rules (row level security) are the real protection; the dashboard's buttons are just convenience.
@@ -75,8 +89,8 @@ Go to `https://your-site/admin/`, sign in, and replace the sample projects with 
 - Images: JPG, PNG, WebP or GIF up to 5 MB, uploaded only by the admin (SVG is blocked because it can carry scripts).
 
 ## Local preview
-From the repo root, in the terminal:
+From the repo, in the terminal:
 ```
-python3 -m http.server 8000
+cd site && python3 -m http.server 8000
 ```
 then open http://localhost:8000.

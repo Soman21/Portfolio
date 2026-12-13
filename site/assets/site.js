@@ -9,7 +9,11 @@ const ICONS = {
   design: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 9v12"/></svg>',
   code: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>',
   ai: '<svg width="26" height="26" viewBox="0 0 24 24" fill="#000"><path d="M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2z"/><circle cx="19" cy="19" r="2.2"/></svg>',
-  spark: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg>'
+  spark: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg>',
+  pen: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>',
+  print: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>',
+  phone: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>',
+  chart: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>'
 };
 
 async function load() {
@@ -50,6 +54,7 @@ function render({ site: s, services, steps, projects, posts }) {
   txt("services-intro", s.services_intro);
   $("svc").innerHTML = services.map((x) => `<article><div class="ico">${ICONS[x.icon] || ICONS.design}</div><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p>${x.bullets?.length ? `<ul>${x.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}</article>`).join("");
   $("services").hidden = !services.length;
+  layoutServices();
 
   // work
   txt("work-intro", s.work_intro);
@@ -83,6 +88,29 @@ function render({ site: s, services, steps, projects, posts }) {
   txt("footer-text", s.footer);
   observeNav();
   decorate();
+}
+
+/* ---------- services: balanced grid for any number of cards ---------- */
+// 6-track grid: 1 per row on phones, 2 on tablets, 3 on desktop (4 cards → 2×2).
+// Cards on a short last row stretch to fill it, so there are never empty gaps.
+let svcObs;
+function layoutServices() {
+  const box = $("svc"), cards = [...box.children], n = cards.length;
+  if (!n) return;
+  const apply = () => {
+    const w = box.clientWidth;
+    const per = w < 640 ? 1 : w < 960 ? Math.min(2, n) : n === 4 ? 2 : Math.min(3, n);
+    const rem = n % per;
+    cards.forEach((c, i) => {
+      const inLast = rem && i >= n - rem;
+      const span = 6 / (inLast ? rem : per);
+      c.style.setProperty("--span", span);
+      c.classList.toggle("wide", span === 6 && per > 1);
+    });
+  };
+  apply();
+  svcObs?.disconnect();
+  svcObs = new ResizeObserver(apply); svcObs.observe(box);
 }
 
 /* ---------- projects: stacking cards + tag filters ---------- */
